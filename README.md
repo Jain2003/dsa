@@ -152,6 +152,8 @@ This repository documents my daily problem-solving journey, covering fundamental
 | Problem / Topic | File | Key Pattern / Concept |
 | :--- | :--- | :--- |
 | **Assign Cookies** | [2026-11-01-assign-cookies.md](file:///mnt/d/sahaj/dsa/2026-11-01-assign-cookies.md) | Sort + Two Pointers greedy allocation ($O(N \log N + M \log M)$) |
+| **Lemonade Change** | [2026-11-01-lemonade-change.md](file:///mnt/d/sahaj/dsa/2026-11-01-lemonade-change.md) | Greedy denomination counting & preserving flexible bills ($O(1)$ space) |
+
 
 ---
 

@@ -1594,6 +1594,26 @@ return i; // Total satisfied
 - **Time Complexity:** $\mathcal{O}(N \log N + M \log M)$ dominated by sorting.
 - **Space Complexity:** $\mathcal{O}(1)$.
 
+---
+
+## 59. Greedy Change / Coin Making: Scalar Pool vs. Denomination Tracking
+
+In change-making problems (e.g., "Lemonade Change"):
+
+### 1. The Scalar Pool Fallacy
+Tracking only the total money (`changeAvailable += bill`) fails because **physical currency has discrete denominations**. You cannot split a single `$10` bill into two `$5` bills on the fly!
+- Example: `bills = [5, 5, 10, 10, 20]`
+- Scalar tracking believes you have `$20` available to pay `$15` change.
+- In reality, you hold two `$10` bills ($10 + 10 = 20$), which **cannot form `$15`** because you lack a `$5` bill!
+
+### 2. The Greedy Conservation of Flexible Resources
+When making change for `$20` (change needed = `$15`):
+- Option A: Give **one `$10` + one `$5`**.
+- Option B: Give **three `$5` bills**.
+- **Rule:** Always choose Option A!
+- **Rationale:** A `$5` bill is strictly more flexible than a `$10` bill (it can be used to make change for both `$10` and `$20`, whereas a `$10` bill can only ever be used for `$20`). Always greedily spend the more restrictive resource (`$10`) first!
+
+
 
 
 
