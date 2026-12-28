@@ -16,8 +16,9 @@ Given a signed 32-bit integer `x`, return `x` with its digits reversed. If rever
    - Computing `rev * 10` when `rev` is large (e.g., `964632435`) performs the multiplication **before** comparing, causing **Signed Integer Overflow (Undefined Behavior)**.
 
 3. **Preventing Overflow BEFORE Multiplication:**
-   - Instead, divide the boundary by 10:
-     - `if (rev > INT_MAX / 10 || rev < INT_MIN / 10) return 0;`
+   - Instead, divide the boundary by 10 and check the exact last-digit boundary (`INT_MAX % 10 == 7`, `INT_MIN % 10 == -8`):
+     - `if (rev > INT_MAX / 10 || (rev == INT_MAX / 10 && ld > 7)) return 0;`
+     - `if (rev < INT_MIN / 10 || (rev == INT_MIN / 10 && ld < -8)) return 0;`
    - Alternatively, store `rev` in a `long long` (64-bit integer) during calculation and check `if (rev > INT_MAX || rev < INT_MIN)` before casting back to `int`.
 
 4. **Fast I/O Optimization (`ios_base::sync_with_stdio(false); cin.tie(NULL);`):**
@@ -50,9 +51,12 @@ public:
         while (x != 0) {
             int ld = x % 10;
             
-            // Check for potential 32-bit overflow BEFORE multiplying by 10
-            if (rev > INT_MAX / 10 || rev < INT_MIN / 10) {
+            // Check for potential 32-bit overflow BEFORE multiplying by 10 and adding ld
+            if (rev > INT_MAX / 10 || (rev == INT_MAX / 10 && ld > 7)) {
                 return 0; // Return 0 if reversing causes signed 32-bit int overflow
+            }
+            if (rev < INT_MIN / 10 || (rev == INT_MIN / 10 && ld < -8)) {
+                return 0; // Return 0 if reversing causes signed 32-bit int underflow
             }
             
             rev = rev * 10 + ld;
@@ -69,6 +73,9 @@ int main() {
     cout << "Reverse of -123: " << obj.reverse(-123) << endl;   // -321
     cout << "Reverse of 120: " << obj.reverse(120) << endl;     // 21
     cout << "Reverse of 1534236469: " << obj.reverse(1534236469) << endl; // 0 (Overflows!)
+    cout << "Reverse of INT_MAX: " << obj.reverse(INT_MAX) << endl;       // 0 (Overflows!)
+    cout << "Reverse of INT_MIN: " << obj.reverse(INT_MIN) << endl;       // 0 (Underflows!)
+    cout << "Reverse of 1463847412: " << obj.reverse(1463847412) << endl; // 2147483641 (Boundary valid)
     return 0;
 }
 ```
