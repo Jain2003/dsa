@@ -1645,6 +1645,27 @@ For "Longest Substring Without Repeating Characters":
   - Checking `>= left` is essential so stale indices from before the current window are ignored.
 - **Indexing Safety:** Cast `static_cast<unsigned char>(s[right])` (with size `256` if non-ASCII bytes can appear) to avoid negative indexing on platforms with signed `char`.
 
+---
+
+## 63. Variable Sliding Window Template & Common Pitfalls (`for` + `while`)
+
+When solving "longest subarray/substring satisfying constraint" (e.g., "Max Consecutive Ones III"):
+1. **Expand first, then shrink:**
+   ```cpp
+   for (int r = 0; r < n; r++) {
+       // Add nums[r] to window state
+       while (/* window invalid */) {
+           // Remove nums[l] from window state BEFORE l++
+           l++;
+       }
+       res = max(res, r - l + 1);
+   }
+   ```
+2. **Pitfalls to avoid:**
+   - Never call `r++` manually inside a `for (...; r++)` loop.
+   - Always check/undo `nums[l]` **before** incrementing `l++` so the outgoing element is actually removed from the window state.
+   - Always use `{}` braces around `if` bodies inside `while` loops so `l++` isn't accidentally skipped or duplicated.
+
 
 
 
