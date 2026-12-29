@@ -1613,6 +1613,27 @@ When making change for `$20` (change needed = `$15`):
 - **Rule:** Always choose Option A!
 - **Rationale:** A `$5` bill is strictly more flexible than a `$10` bill (it can be used to make change for both `$10` and `$20`, whereas a `$10` bill can only ever be used for `$20`). Always greedily spend the more restrictive resource (`$10`) first!
 
+---
+
+## 60. Greedy Reachability (`maxReach` Range Invariant vs. Forced Jumps)
+
+In problems where `nums[i]` gives a **maximum** jump length (e.g., "Jump Game"):
+- **The Trap:** Simulating `currentidx += nums[currentidx]` always commits to the maximum jump and skips intermediate stepping stones (e.g., in `[2, 5, 0, 0]`, jumping `2` from `0` lands on `0` instead of taking `1` step to `5`).
+- **The Invariant:** Stepping `i` forward by `1` while tracking `maxReach` treats `[0 ... maxReach]` as an entire reachable range:
+  - `if (i > maxReach) return false;` checks whether *any* sequence of earlier jumps can reach `i`.
+  - `maxReach = max(maxReach, i + nums[i]);` extends the frontier from `i`.
+- **C++ Pitfall:** Always use logical `&&` (not bitwise `&`) for boolean conditions so short-circuiting works as expected.
+
+---
+
+## 61. Sliding Window Complement Trick ("Pick `k` from Ends")
+
+When you can only pick `k` elements one by one from either the **front** or **back** of an array (e.g., "Maximum Points You Can Obtain from Cards"):
+- Any sequence of `k` picks leaves behind a **single contiguous subarray of length `r = n - k`** in the middle.
+- Maximizing the `k` picked elements is equivalent to **minimizing the middle window of size `n - k`**:
+  - $\text{Max Score} = \text{totalSum} - \min(\text{window of size } n - k)$.
+- **Pointer Update Order Bug:** When `left` points to the outgoing element and `right` points to the incoming element (starting at `0` and `r`), update `sum = sum - arr[left] + arr[right]` **before** doing `left++; right++;` (and handle `r == 0` early).
+
 
 
 

@@ -153,6 +153,12 @@ This repository documents my daily problem-solving journey, covering fundamental
 | :--- | :--- | :--- |
 | **Assign Cookies** | [2026-11-01-assign-cookies.md](file:///mnt/d/sahaj/dsa/2026-11-01-assign-cookies.md) | Sort + Two Pointers greedy allocation ($O(N \log N + M \log M)$) |
 | **Lemonade Change** | [2026-11-01-lemonade-change.md](file:///mnt/d/sahaj/dsa/2026-11-01-lemonade-change.md) | Greedy denomination counting & preserving flexible bills ($O(1)$ space) |
+| **Jump Game** | [2026-12-28-jump-game.md](file:///mnt/d/sahaj/dsa/2026-12-28-jump-game.md) | Greedy `maxReach` range invariant ($O(N)$ time, $O(1)$ space) |
+
+### 🪟 Sliding Window
+| Problem / Topic | File | Key Pattern / Concept |
+| :--- | :--- | :--- |
+| **Maximum Points You Can Obtain from Cards** | [2026-12-29-maximum-points-you-can-obtain-from-cards.md](file:///mnt/d/sahaj/dsa/2026-12-29-maximum-points-you-can-obtain-from-cards.md) | Fixed-size $n - k$ middle window complement ($O(N)$ time, $O(1)$ space) |
 
 
 ---
