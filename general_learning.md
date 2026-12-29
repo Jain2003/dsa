@@ -1675,6 +1675,15 @@ When tracking distinct elements inside a variable sliding window with a frequenc
 - **Bounded Space:** Because `mp` shrinks as soon as `mp.size()` exceeds `K`, it holds at most $K + 1$ entries ($\mathcal{O}(K)$ space, or $\mathcal{O}(1)$ when $K$ is a fixed constant like `2`).
 - Prefer `unordered_map` over `map` when ordering of keys isn't needed.
 
+---
+
+## 65. "At Most `K`" vs. "Exactly `K`" Distinct Characters in Sliding Window
+
+In problems asking for the longest substring with **exactly `k` distinct characters** (e.g., GFG `longestKSubstr`), two adjustments separate it from "at most `k`" (like Fruit Into Baskets):
+1. **Default answer `res = -1` (plus `if (k <= 0 || k > n) return -1;`):** If the whole string has fewer than `k` unique characters, no valid substring exists.
+2. **Exact-count guard before updating `res`:** Only run `res = max(res, right - left + 1);` when `static_cast<int>(mp.size()) == k` (never when `mp.size() < k`).
+- Also reuse `int n = s.size();` in `right < n` instead of re-calling `s.size()` to avoid signed/unsigned warnings.
+
 
 
 

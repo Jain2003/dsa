@@ -162,6 +162,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Longest Substring Without Repeating Characters** | [2026-12-29-longest-substring-without-repeating-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-substring-without-repeating-characters.md) | Variable sliding window: `visited` shrink loop vs. `lastIdx` jump ($O(N)$ time, $O(1)$ space) |
 | **Max Consecutive Ones III** | [2026-12-29-max-consecutive-ones-iii.md](file:///mnt/d/sahaj/dsa/2026-12-29-max-consecutive-ones-iii.md) | Variable sliding window with at most $k$ zeros ($O(N)$ time, $O(1)$ space) |
 | **Fruit Into Baskets** | [2026-12-29-fruit-into-baskets.md](file:///mnt/d/sahaj/dsa/2026-12-29-fruit-into-baskets.md) | Variable sliding window with at most 2 distinct types ($O(N)$ time, $O(1)$ space) |
+| **Longest Substring with K Uniques** | [2026-12-29-longest-k-unique-characters-substring.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-k-unique-characters-substring.md) | Variable sliding window with **exact** $k$ distinct chars (`mp.size() == k`, `res = -1`) |
 
 
 ---
