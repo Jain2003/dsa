@@ -1666,6 +1666,15 @@ When solving "longest subarray/substring satisfying constraint" (e.g., "Max Cons
    - Always check/undo `nums[l]` **before** incrementing `l++` so the outgoing element is actually removed from the window state.
    - Always use `{}` braces around `if` bodies inside `while` loops so `l++` isn't accidentally skipped or duplicated.
 
+---
+
+## 64. At Most `K` Distinct Elements Window (`map` Frequency & Zero-Count Erasure)
+
+When tracking distinct elements inside a variable sliding window with a frequency map (`mp`) (e.g., "Fruit Into Baskets" with $K = 2$):
+- **Must erase zero-count keys:** When shrinking from `l`, decrement `mp[arr[l]]--` and immediately call `if (mp[arr[l]] == 0) mp.erase(arr[l]);`. Leaving keys with count `0` in the map breaks `mp.size() > K`!
+- **Bounded Space:** Because `mp` shrinks as soon as `mp.size()` exceeds `K`, it holds at most $K + 1$ entries ($\mathcal{O}(K)$ space, or $\mathcal{O}(1)$ when $K$ is a fixed constant like `2`).
+- Prefer `unordered_map` over `map` when ordering of keys isn't needed.
+
 
 
 

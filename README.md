@@ -161,6 +161,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Maximum Points You Can Obtain from Cards** | [2026-12-29-maximum-points-you-can-obtain-from-cards.md](file:///mnt/d/sahaj/dsa/2026-12-29-maximum-points-you-can-obtain-from-cards.md) | Fixed-size $n - k$ middle window complement ($O(N)$ time, $O(1)$ space) |
 | **Longest Substring Without Repeating Characters** | [2026-12-29-longest-substring-without-repeating-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-substring-without-repeating-characters.md) | Variable sliding window: `visited` shrink loop vs. `lastIdx` jump ($O(N)$ time, $O(1)$ space) |
 | **Max Consecutive Ones III** | [2026-12-29-max-consecutive-ones-iii.md](file:///mnt/d/sahaj/dsa/2026-12-29-max-consecutive-ones-iii.md) | Variable sliding window with at most $k$ zeros ($O(N)$ time, $O(1)$ space) |
+| **Fruit Into Baskets** | [2026-12-29-fruit-into-baskets.md](file:///mnt/d/sahaj/dsa/2026-12-29-fruit-into-baskets.md) | Variable sliding window with at most 2 distinct types ($O(N)$ time, $O(1)$ space) |
 
 
 ---
