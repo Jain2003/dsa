@@ -1695,6 +1695,17 @@ When replacing at most `k` characters to make a substring uniform:
   - **Exact per-window option:** Recompute `maxFreq = *max_element(alpha.begin(), alpha.end())` ($\mathcal{O}(26 \cdot N) = \mathcal{O}(N)$).
   - **Strict $\mathcal{O}(N)$ shortcut:** Leave `maxFreq` non-decreasing—valid **only** when maximizing window length, because `res` can only improve if a strictly larger `maxFreq` appears later. (Do **not** skip recomputing if counting or minimizing windows.)
 
+---
+
+## 67. Counting Substrings with Monotonic Sliding Window (`count += n - right`)
+
+When a condition is **monotonic under extension** (e.g., "contains at least one `'a'`, `'b'`, and `'c'`"—adding characters can never make a valid window invalid):
+- As soon as `[left, right]` becomes valid, **all** substrings `[left, right], [left, right+1], ..., [left, n-1]` are also valid.
+- Inside `while (window is valid)`:
+  - `count += n - right;`
+  - Shrink `left++` to repeat for the next starting index.
+- *(Equivalent view: track the last-seen indices of each required element and add `1 + min(lastSeen)` at each `right`.)*
+
 
 
 

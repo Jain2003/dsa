@@ -164,6 +164,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Fruit Into Baskets** | [2026-12-29-fruit-into-baskets.md](file:///mnt/d/sahaj/dsa/2026-12-29-fruit-into-baskets.md) | Variable sliding window with at most 2 distinct types ($O(N)$ time, $O(1)$ space) |
 | **Longest Substring with K Uniques** | [2026-12-29-longest-k-unique-characters-substring.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-k-unique-characters-substring.md) | Variable sliding window with **exact** $k$ distinct chars (`mp.size() == k`, `res = -1`) |
 | **Longest Repeating Character Replacement** | [2026-12-29-longest-repeating-character-replacement.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-repeating-character-replacement.md) | `windowLen - maxFreq <= k` sliding window & non-decreasing `maxFreq` optimization ($O(N)$) |
+| **Number of Substrings Containing All Three Characters** | [2026-12-29-number-of-substrings-containing-all-three-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-number-of-substrings-containing-all-three-characters.md) | Monotonic sliding window counting `n - right` extensions ($O(N)$ time, $O(1)$ space) |
 
 
 ---
