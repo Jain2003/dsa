@@ -159,6 +159,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | Problem / Topic | File | Key Pattern / Concept |
 | :--- | :--- | :--- |
 | **Maximum Points You Can Obtain from Cards** | [2026-12-29-maximum-points-you-can-obtain-from-cards.md](file:///mnt/d/sahaj/dsa/2026-12-29-maximum-points-you-can-obtain-from-cards.md) | Fixed-size $n - k$ middle window complement ($O(N)$ time, $O(1)$ space) |
+| **Longest Substring Without Repeating Characters** | [2026-12-29-longest-substring-without-repeating-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-substring-without-repeating-characters.md) | Variable sliding window: `visited` shrink loop vs. `lastIdx` jump ($O(N)$ time, $O(1)$ space) |
 
 
 ---

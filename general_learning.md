@@ -1634,6 +1634,17 @@ When you can only pick `k` elements one by one from either the **front** or **ba
   - $\text{Max Score} = \text{totalSum} - \min(\text{window of size } n - k)$.
 - **Pointer Update Order Bug:** When `left` points to the outgoing element and `right` points to the incoming element (starting at `0` and `r`), update `sum = sum - arr[left] + arr[right]` **before** doing `left++; right++;` (and handle `r == 0` early).
 
+---
+
+## 62. Variable-Size Sliding Window: `visited` Shrink Loop vs. `lastIdx` Jump
+
+For "Longest Substring Without Repeating Characters":
+- **Shrink-Loop (`bool visited[128]`):** Shrinks `left` one character at a time while `visited[c]` is true ($\le 2N$ total steps, $\mathcal{O}(N)$). Avoid `vector<bool>` (bit-packed) in favor of a plain `bool visited[128] = {}`.
+- **Direct Jump (`int lastIdx[128]` initialized to `-1`):** Stores each character's last seen index so `left` jumps directly in $\mathcal{O}(1)$:
+  - `if (lastIdx[c] >= left) left = lastIdx[c] + 1;`
+  - Checking `>= left` is essential so stale indices from before the current window are ignored.
+- **Indexing Safety:** Cast `static_cast<unsigned char>(s[right])` (with size `256` if non-ASCII bytes can appear) to avoid negative indexing on platforms with signed `char`.
+
 
 
 
