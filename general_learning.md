@@ -1684,6 +1684,17 @@ In problems asking for the longest substring with **exactly `k` distinct charact
 2. **Exact-count guard before updating `res`:** Only run `res = max(res, right - left + 1);` when `static_cast<int>(mp.size()) == k` (never when `mp.size() < k`).
 - Also reuse `int n = s.size();` in `right < n` instead of re-calling `s.size()` to avoid signed/unsigned warnings.
 
+---
+
+## 66. Longest Repeating Character Replacement (`windowLen - maxFreq <= k`)
+
+When replacing at most `k` characters to make a substring uniform:
+- **Validity Formula:** `(right - left + 1) - maxFreq <= k` (generalizes `zeros <= k` from binary arrays to 26 letters).
+- **Shrinking `maxFreq` Nuance:**
+  - `maxFreq = max(maxFreq, ...)` inside the shrink loop is a no-op, and `maxFreq--` is wrong when ties or non-dominant characters leave.
+  - **Exact per-window option:** Recompute `maxFreq = *max_element(alpha.begin(), alpha.end())` ($\mathcal{O}(26 \cdot N) = \mathcal{O}(N)$).
+  - **Strict $\mathcal{O}(N)$ shortcut:** Leave `maxFreq` non-decreasing—valid **only** when maximizing window length, because `res` can only improve if a strictly larger `maxFreq` appears later. (Do **not** skip recomputing if counting or minimizing windows.)
+
 
 
 
