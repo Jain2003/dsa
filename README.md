@@ -167,6 +167,11 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Number of Substrings Containing All Three Characters** | [2026-12-29-number-of-substrings-containing-all-three-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-number-of-substrings-containing-all-three-characters.md) | Monotonic sliding window counting `n - right` extensions ($O(N)$ time, $O(1)$ space) |
 | **Binary Subarrays With Sum** | [2026-12-30-binary-subarrays-with-sum.md](file:///mnt/d/sahaj/dsa/2026-12-30-binary-subarrays-with-sum.md) | `atMost(goal) - atMost(goal - 1)` vs. single-pass `prefixZeros` window ($O(N)$ time, $O(1)$ space) |
 
+### 🌳 Binary Trees
+| Problem / Topic | File | Key Pattern / Concept |
+| :--- | :--- | :--- |
+| **Preorder, Inorder & Postorder Traversals** | [2026-12-30-binary-tree-traversals-preorder-inorder-postorder.md](file:///mnt/d/sahaj/dsa/2026-12-30-binary-tree-traversals-preorder-inorder-postorder.md) | Recursive DFS (`Root/Left/Right` ordering, $O(N)$ time, $O(H)$ stack space) |
+
 
 ---
 

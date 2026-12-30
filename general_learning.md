@@ -1715,6 +1715,16 @@ When counting subarrays with **exact sum `goal`** on non-negative (binary) array
 - **Method 1 — `atMost(goal) - atMost(goal - 1)`:** For non-negative elements, `sum <= k` is monotonic, so `count += right - left + 1` counts all valid endings at `right`. Subtracting `atMost(goal - 1)` cancels every subarray with `sum < goal` (remember `if (k < 0) return 0;` for `goal == 0`).
 - **Method 2 — Single-Pass `prefixZeros`:** Peel leading `0`s (`while (left < right && (nums[left] == 0 || sum > goal))`), reset `prefixZeros = 0` when dropping a `1`, increment `prefixZeros++` when dropping a `0`, and add `1 + prefixZeros` whenever `sum == goal`.
 
+---
+
+## 69. Binary Tree DFS Traversals (Preorder, Inorder, Postorder)
+
+All three recursive DFS traversals share the same template (`if (!root) return;`) and differ only in **where `ans.push_back(root->val)` is placed**:
+- **Preorder (`Root -> Left -> Right`):** Push *before* recursing (tree cloning, serialization).
+- **Inorder (`Left -> Root -> Right`):** Push *between* `left` and `right` (gives sorted values on a BST).
+- **Postorder (`Left -> Right -> Root`):** Push *after* recursing (bottom-up subtree aggregation, freeing tree memory).
+- **Important:** Pass `vector<int>& ans` by reference, and remember auxiliary call-stack space is $\mathcal{O}(H)$ ($\mathcal{O}(\log N)$ balanced, $\mathcal{O}(N)$ skewed).
+
 
 
 
