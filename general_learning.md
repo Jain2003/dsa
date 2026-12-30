@@ -1706,6 +1706,15 @@ When a condition is **monotonic under extension** (e.g., "contains at least one 
   - Shrink `left++` to repeat for the next starting index.
 - *(Equivalent view: track the last-seen indices of each required element and add `1 + min(lastSeen)` at each `right`.)*
 
+---
+
+## 68. Counting Exact-Sum Binary Subarrays (`atMost(goal) - atMost(goal - 1)` vs. `prefixZeros`)
+
+When counting subarrays with **exact sum `goal`** on non-negative (binary) arrays (e.g., "Binary Subarrays With Sum"):
+- **Why naive `if (sum == goal) count++` fails:** Leading `0`s create multiple valid `left` indices ending at the same `right`, and checking `if (sum == goal)` before `while (sum > goal)` misses windows brought back to `goal`.
+- **Method 1 — `atMost(goal) - atMost(goal - 1)`:** For non-negative elements, `sum <= k` is monotonic, so `count += right - left + 1` counts all valid endings at `right`. Subtracting `atMost(goal - 1)` cancels every subarray with `sum < goal` (remember `if (k < 0) return 0;` for `goal == 0`).
+- **Method 2 — Single-Pass `prefixZeros`:** Peel leading `0`s (`while (left < right && (nums[left] == 0 || sum > goal))`), reset `prefixZeros = 0` when dropping a `1`, increment `prefixZeros++` when dropping a `0`, and add `1 + prefixZeros` whenever `sum == goal`.
+
 
 
 

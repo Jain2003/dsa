@@ -165,6 +165,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Longest Substring with K Uniques** | [2026-12-29-longest-k-unique-characters-substring.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-k-unique-characters-substring.md) | Variable sliding window with **exact** $k$ distinct chars (`mp.size() == k`, `res = -1`) |
 | **Longest Repeating Character Replacement** | [2026-12-29-longest-repeating-character-replacement.md](file:///mnt/d/sahaj/dsa/2026-12-29-longest-repeating-character-replacement.md) | `windowLen - maxFreq <= k` sliding window & non-decreasing `maxFreq` optimization ($O(N)$) |
 | **Number of Substrings Containing All Three Characters** | [2026-12-29-number-of-substrings-containing-all-three-characters.md](file:///mnt/d/sahaj/dsa/2026-12-29-number-of-substrings-containing-all-three-characters.md) | Monotonic sliding window counting `n - right` extensions ($O(N)$ time, $O(1)$ space) |
+| **Binary Subarrays With Sum** | [2026-12-30-binary-subarrays-with-sum.md](file:///mnt/d/sahaj/dsa/2026-12-30-binary-subarrays-with-sum.md) | `atMost(goal) - atMost(goal - 1)` vs. single-pass `prefixZeros` window ($O(N)$ time, $O(1)$ space) |
 
 
 ---
