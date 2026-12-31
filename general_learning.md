@@ -1725,6 +1725,15 @@ All three recursive DFS traversals share the same template (`if (!root) return;`
 - **Postorder (`Left -> Right -> Root`):** Push *after* recursing (bottom-up subtree aggregation, freeing tree memory).
 - **Important:** Pass `vector<int>& ans` by reference, and remember auxiliary call-stack space is $\mathcal{O}(H)$ ($\mathcal{O}(\log N)$ balanced, $\mathcal{O}(N)$ skewed).
 
+---
+
+## 70. Binary Tree BFS / Level Order Traversal (`int n = q.size()` Snapshot)
+
+When grouping nodes level-by-level in Breadth-First Search:
+- **Guard `if (!root) return ans;` first:** Never push `nullptr` into the `queue<TreeNode*>`.
+- **Snapshot `int n = q.size();` before the inner `for` loop:** Do **not** evaluate `i < q.size()` inside the loop condition, because pushing `node->left` / `node->right` mutates `q.size()` and would merge levels together.
+- **Space Complexity:** $\mathcal{O}(W)$ where $W$ is maximum tree width ($\mathcal{O}(N)$ on a complete binary tree's bottom level).
+
 
 
 
