@@ -1734,6 +1734,15 @@ When grouping nodes level-by-level in Breadth-First Search:
 - **Snapshot `int n = q.size();` before the inner `for` loop:** Do **not** evaluate `i < q.size()` inside the loop condition, because pushing `node->left` / `node->right` mutates `q.size()` and would merge levels together.
 - **Space Complexity:** $\mathcal{O}(W)$ where $W$ is maximum tree width ($\mathcal{O}(N)$ on a complete binary tree's bottom level).
 
+---
+
+## 71. Dual-Tree Recursion Pattern (`Same Tree`)
+
+When comparing two binary trees `(p, q)` recursively:
+- **Combine null base cases cleanly:** `if (!p || !q) return p == q;` handles both `(!p && !q) -> true` and `(exactly one null) -> false` without risking a `nullptr` dereference on `p->val`.
+- **Never `return true` early on `p->val == q->val`:** Only return `false` early on mismatch; return `true` only after **both** `left` and `right` subtrees recursively match (`&&`).
+- **Tight Bounds:** $\mathcal{O}(\min(N, M))$ time and $\mathcal{O}(\min(H_1, H_2))$ stack space.
+
 
 
 
