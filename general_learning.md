@@ -1754,6 +1754,29 @@ Instead of calling a separate `height()` at every node ($\mathcal{O}(N^2)$), com
   3. `bool dfs(TreeNode* root, int& height)` — returns `bool` and outputs height via `int&`.
 - **Convention & Logging Pitfall:** In LeetCode, `nullptr` has height `0` and every leaf node has height `1` (`1 + max(0, 0)`). Never print `root->left->val` / `root->right->val` without null checks—it crashes on leaves.
 
+---
+
+## 73. Diameter of Binary Tree (`lh + rh` Peak vs. `1 + max(lh, rh)` Return)
+
+Using the postorder `height(TreeNode* root, int& maxDia)` pattern:
+- **`maxDia = max(maxDia, lh + rh);`** evaluates the longest path *turning* through `root` (joining both left and right branches; no `+1` because `lh` and `rh` already equal the edge counts from `root` into each subtree).
+- **`return 1 + max(lh, rh);`** passes only the **single** longest branch upward to `root`'s parent.
+
+---
+
+## 74. Mirror Tree Recursion & Combined Null Guard (`p == q`)
+
+For **Symmetric Tree**, compare `isMirror(root->left, root->right)` by recursing on the **outer** pair `(t1->left, t2->right)` and **inner** pair `(t1->right, t2->left)`.
+- **Combined Null Guard:** `if (!p || !q) return p == q;` handles both `(!p && !q) -> true` and `(one null) -> false` safely, because entering the `if` guarantees at least one pointer is `nullptr`.
+
+---
+
+## 75. Leaf-Node Base Case in Children Sum Property
+
+When checking node-value properties against children (e.g., `root->val == left->val + right->val`):
+- **Always exclude leaf nodes from the sum check:** `if (!root || (!root->left && !root->right)) return true;`.
+- Checking only `if (!root)` causes leaf nodes to compare `0 == root->val` and falsely return `false` on valid trees.
+
 
 
 

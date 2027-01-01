@@ -174,6 +174,9 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Binary Tree Level Order Traversal** | [2026-12-31-binary-tree-level-order-traversal.md](file:///mnt/d/sahaj/dsa/2026-12-31-binary-tree-level-order-traversal.md) | BFS `queue` with `n = q.size()` level snapshot ($O(N)$ time, $O(W)$ space) |
 | **Same Tree** | [2026-12-31-same-tree.md](file:///mnt/d/sahaj/dsa/2026-12-31-same-tree.md) | Dual-tree recursive DFS (`if (!p \|\| !q) return p == q;`, $O(\min(N,M))$ time) |
 | **Balanced Binary Tree** | [2027-01-01-balanced-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-balanced-binary-tree.md) | Bottom-up postorder `height(root, bool& balanced)` ($O(N)$ time, $O(H)$ space) |
+| **Diameter of Binary Tree** | [2027-01-01-diameter-of-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-diameter-of-binary-tree.md) | Postorder `height(root, int& maxDia)` (`lh + rh` peak vs. `1 + max(lh, rh)`) |
+| **Symmetric Tree** | [2027-01-01-symmetric-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-symmetric-tree.md) | Mirror DFS (`t1->left` vs. `t2->right`, `t1->right` vs. `t2->left`, $O(N)$ time) |
+| **Check for Children Sum Property** | [2027-01-01-children-sum-property.md](file:///mnt/d/sahaj/dsa/2027-01-01-children-sum-property.md) | Recursive sum check with leaf-node base case (`!root->left && !root->right`) |
 
 
 ---
