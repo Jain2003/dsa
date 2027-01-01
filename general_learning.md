@@ -1743,6 +1743,17 @@ When comparing two binary trees `(p, q)` recursively:
 - **Never `return true` early on `p->val == q->val`:** Only return `false` early on mismatch; return `true` only after **both** `left` and `right` subtrees recursively match (`&&`).
 - **Tight Bounds:** $\mathcal{O}(\min(N, M))$ time and $\mathcal{O}(\min(H_1, H_2))$ stack space.
 
+---
+
+## 72. Bottom-Up Postorder Height + Property Check (`Balanced Binary Tree`)
+
+Instead of calling a separate `height()` at every node ($\mathcal{O}(N^2)$), compute height and verify subtree properties in a **single $\mathcal{O}(N)$ postorder pass**:
+- **Three equivalent ways to return both height and boolean status:**
+  1. `int height(TreeNode* root, bool& balanced)` — returns height directly; sets `balanced = false` when `abs(lh - rh) > 1` (with `if (!root || !balanced) return 0;` early exit).
+  2. `int checkHeight(TreeNode* root)` — uses `-1` as an unbalanced sentinel.
+  3. `bool dfs(TreeNode* root, int& height)` — returns `bool` and outputs height via `int&`.
+- **Convention & Logging Pitfall:** In LeetCode, `nullptr` has height `0` and every leaf node has height `1` (`1 + max(0, 0)`). Never print `root->left->val` / `root->right->val` without null checks—it crashes on leaves.
+
 
 
 
