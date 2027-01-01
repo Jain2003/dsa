@@ -1777,6 +1777,14 @@ When checking node-value properties against children (e.g., `root->val == left->
 - **Always exclude leaf nodes from the sum check:** `if (!root || (!root->left && !root->right)) return true;`.
 - Checking only `if (!root)` causes leaf nodes to compare `0 == root->val` and falsely return `false` on valid trees.
 
+---
+
+## 76. Zigzag Level Order BFS (Keep Queue Standard, Reverse by Index)
+
+When alternating BFS output direction per level:
+- **Never reorder child pushes (`left`/`right`) in a single FIFO `queue`:** That scrambles the traversal order of deeper levels.
+- **Instead:** Keep `q.push(node->left)` then `q.push(node->right)` standard, pre-size `vector<int> level(n)`, and place each value at `int idx = leftToRight ? i : (n - 1 - i);`, toggling `leftToRight = !leftToRight` after each level.
+
 
 
 

@@ -177,6 +177,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Diameter of Binary Tree** | [2027-01-01-diameter-of-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-diameter-of-binary-tree.md) | Postorder `height(root, int& maxDia)` (`lh + rh` peak vs. `1 + max(lh, rh)`) |
 | **Symmetric Tree** | [2027-01-01-symmetric-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-symmetric-tree.md) | Mirror DFS (`t1->left` vs. `t2->right`, `t1->right` vs. `t2->left`, $O(N)$ time) |
 | **Check for Children Sum Property** | [2027-01-01-children-sum-property.md](file:///mnt/d/sahaj/dsa/2027-01-01-children-sum-property.md) | Recursive sum check with leaf-node base case (`!root->left && !root->right`) |
+| **Binary Tree Zigzag Level Order Traversal** | [2027-01-01-binary-tree-zigzag-level-order-traversal.md](file:///mnt/d/sahaj/dsa/2027-01-01-binary-tree-zigzag-level-order-traversal.md) | Standard BFS queue + index placement (`leftToRight ? i : n - 1 - i`) |
 
 
 ---
