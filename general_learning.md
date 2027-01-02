@@ -1799,6 +1799,15 @@ When alternating BFS output direction per level:
 - **Never skip `root->left` just because `root->right` exists:** A deeper left subtree can stick out below a shorter right subtree.
 - **Invariant `if (depth == ans.size()) ans.push_back(root->val);`:** Recursing `right` before `left` ensures the first node ever seen at each `depth` is the rightmost node at that depth, while still visiting left subtrees for deeper levels.
 
+---
+
+## 79. Count Complete Tree Nodes in $\mathcal{O}((\log N)^2)$ (`lh == rh` Shortcut)
+
+- **Why full DFS fails:** Standard DFS takes $\Theta(N)$ and ignores completeness.
+- **Complete Tree Property:** Walk the leftmost spine (`->left`) for `lh` and rightmost spine (`->right`) for `rh`:
+  - If `lh == rh`, the subtree is a **perfect binary tree** of `(1 << lh) - 1` nodes (return in $\mathcal{O}(1)$).
+  - Otherwise, recurse `1 + countNodes(left) + countNodes(right)`. At least one child subtree is always perfect, bounding total runtime to $\mathcal{O}((\log N)^2)$ and stack space to $\mathcal{O}(\log N)$.
+
 
 
 

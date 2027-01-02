@@ -180,6 +180,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Binary Tree Zigzag Level Order Traversal** | [2027-01-01-binary-tree-zigzag-level-order-traversal.md](file:///mnt/d/sahaj/dsa/2027-01-01-binary-tree-zigzag-level-order-traversal.md) | Standard BFS queue + index placement (`leftToRight ? i : n - 1 - i`) |
 | **Boundary Traversal of Binary Tree** | [2027-01-02-boundary-traversal-of-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-02-boundary-traversal-of-binary-tree.md) | Anti-clockwise 3-part split (left boundary, leaves, reversed right boundary) |
 | **Binary Tree Right Side View** | [2027-01-02-binary-tree-right-side-view.md](file:///mnt/d/sahaj/dsa/2027-01-02-binary-tree-right-side-view.md) | Reverse preorder DFS (`Root -> Right -> Left` with `depth == ans.size()`) |
+| **Count Complete Tree Nodes** | [2027-01-02-count-complete-tree-nodes.md](file:///mnt/d/sahaj/dsa/2027-01-02-count-complete-tree-nodes.md) | Perfect-subtree `lh == rh` shortcut (`(1 << lh) - 1`, $O((\log N)^2)$ time) |
 
 
 ---
