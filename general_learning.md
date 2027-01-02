@@ -1817,6 +1817,13 @@ To flatten a binary tree into a right-skewed pre-order linked list in $\mathcal{
 - Splice `pred->right = current->right`, move `current->right = current->left`, and clear `current->left = nullptr`, then advance `current = current->right`.
 - **Why $\mathcal{O}(N)$:** Each edge is traversed at most twice despite the inner `while (pred->right)` loop.
 
+---
+
+## 81. BST Search: Missing `return` Pitfall & $\mathcal{O}(1)$ Iterative Loop
+
+- **Recursive Trap:** Forgetting `return` before `searchBST(root->left, val)` / `searchBST(root->right, val)` discards the result and triggers a non-void return UB/compile error.
+- **Tail-Recursion Elimination:** Because BST search follows only a single child branch (`val > root->val ? root->right : root->left`), an iterative `while (root && root->val != val)` loop cuts space from $\mathcal{O}(H)$ to $\mathcal{O}(1)$ while keeping $\mathcal{O}(H)$ time.
+
 
 
 

@@ -183,6 +183,11 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Count Complete Tree Nodes** | [2027-01-02-count-complete-tree-nodes.md](file:///mnt/d/sahaj/dsa/2027-01-02-count-complete-tree-nodes.md) | Perfect-subtree `lh == rh` shortcut (`(1 << lh) - 1`, $O((\log N)^2)$ time) |
 | **Flatten Binary Tree to Linked List** | [2027-01-02-flatten-binary-tree-to-linked-list.md](file:///mnt/d/sahaj/dsa/2027-01-02-flatten-binary-tree-to-linked-list.md) | Morris-style in-place predecessor splicing ($O(N)$ time, $O(1)$ space) |
 
+### 🔍 Binary Search Trees (BST)
+| Problem / Topic | File | Key Pattern / Concept |
+| :--- | :--- | :--- |
+| **Search in a Binary Search Tree** | [2027-01-02-search-in-a-binary-search-tree.md](file:///mnt/d/sahaj/dsa/2027-01-02-search-in-a-binary-search-tree.md) | Tail-recursive BST search converted to $O(1)$-space `while` loop ($O(H)$ time) |
+
 
 ---
 
