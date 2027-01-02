@@ -1808,6 +1808,15 @@ When alternating BFS output direction per level:
   - If `lh == rh`, the subtree is a **perfect binary tree** of `(1 << lh) - 1` nodes (return in $\mathcal{O}(1)$).
   - Otherwise, recurse `1 + countNodes(left) + countNodes(right)`. At least one child subtree is always perfect, bounding total runtime to $\mathcal{O}((\log N)^2)$ and stack space to $\mathcal{O}(\log N)$.
 
+---
+
+## 80. Flatten Binary Tree In-Place ($\mathcal{O}(1)$ Morris-Style Rewiring)
+
+To flatten a binary tree into a right-skewed pre-order linked list in $\mathcal{O}(1)$ space:
+- At each `current` with a non-null `current->left`, find the **rightmost node** (`pred`) in `current->left`.
+- Splice `pred->right = current->right`, move `current->right = current->left`, and clear `current->left = nullptr`, then advance `current = current->right`.
+- **Why $\mathcal{O}(N)$:** Each edge is traversed at most twice despite the inner `while (pred->right)` loop.
+
 
 
 

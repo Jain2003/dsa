@@ -181,6 +181,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Boundary Traversal of Binary Tree** | [2027-01-02-boundary-traversal-of-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-02-boundary-traversal-of-binary-tree.md) | Anti-clockwise 3-part split (left boundary, leaves, reversed right boundary) |
 | **Binary Tree Right Side View** | [2027-01-02-binary-tree-right-side-view.md](file:///mnt/d/sahaj/dsa/2027-01-02-binary-tree-right-side-view.md) | Reverse preorder DFS (`Root -> Right -> Left` with `depth == ans.size()`) |
 | **Count Complete Tree Nodes** | [2027-01-02-count-complete-tree-nodes.md](file:///mnt/d/sahaj/dsa/2027-01-02-count-complete-tree-nodes.md) | Perfect-subtree `lh == rh` shortcut (`(1 << lh) - 1`, $O((\log N)^2)$ time) |
+| **Flatten Binary Tree to Linked List** | [2027-01-02-flatten-binary-tree-to-linked-list.md](file:///mnt/d/sahaj/dsa/2027-01-02-flatten-binary-tree-to-linked-list.md) | Morris-style in-place predecessor splicing ($O(N)$ time, $O(1)$ space) |
 
 
 ---
