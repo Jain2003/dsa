@@ -178,6 +178,8 @@ This repository documents my daily problem-solving journey, covering fundamental
 | **Symmetric Tree** | [2027-01-01-symmetric-tree.md](file:///mnt/d/sahaj/dsa/2027-01-01-symmetric-tree.md) | Mirror DFS (`t1->left` vs. `t2->right`, `t1->right` vs. `t2->left`, $O(N)$ time) |
 | **Check for Children Sum Property** | [2027-01-01-children-sum-property.md](file:///mnt/d/sahaj/dsa/2027-01-01-children-sum-property.md) | Recursive sum check with leaf-node base case (`!root->left && !root->right`) |
 | **Binary Tree Zigzag Level Order Traversal** | [2027-01-01-binary-tree-zigzag-level-order-traversal.md](file:///mnt/d/sahaj/dsa/2027-01-01-binary-tree-zigzag-level-order-traversal.md) | Standard BFS queue + index placement (`leftToRight ? i : n - 1 - i`) |
+| **Boundary Traversal of Binary Tree** | [2027-01-02-boundary-traversal-of-binary-tree.md](file:///mnt/d/sahaj/dsa/2027-01-02-boundary-traversal-of-binary-tree.md) | Anti-clockwise 3-part split (left boundary, leaves, reversed right boundary) |
+| **Binary Tree Right Side View** | [2027-01-02-binary-tree-right-side-view.md](file:///mnt/d/sahaj/dsa/2027-01-02-binary-tree-right-side-view.md) | Reverse preorder DFS (`Root -> Right -> Left` with `depth == ans.size()`) |
 
 
 ---

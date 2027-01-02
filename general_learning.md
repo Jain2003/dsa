@@ -1785,6 +1785,20 @@ When alternating BFS output direction per level:
 - **Never reorder child pushes (`left`/`right`) in a single FIFO `queue`:** That scrambles the traversal order of deeper levels.
 - **Instead:** Keep `q.push(node->left)` then `q.push(node->right)` standard, pre-size `vector<int> level(n)`, and place each value at `int idx = leftToRight ? i : (n - 1 - i);`, toggling `leftToRight = !leftToRight` after each level.
 
+---
+
+## 77. Boundary Traversal of Binary Tree (3-Part Anti-Clockwise Split)
+
+- **Always guard `if (!root) return boundary;` first:** Calling `!isLeaf(nullptr)` evaluates to `true` and crashes on `root->data` / `root->left`.
+- **Avoid duplicates:** Add `root` only if `!isLeaf(root)`, exclude leaves inside both `addLeftBoundary` and `addRightBoundary`, and let `addLeaves` collect every leaf left-to-right.
+
+---
+
+## 78. Binary Tree Right Side View (`Root -> Right -> Left` DFS)
+
+- **Never skip `root->left` just because `root->right` exists:** A deeper left subtree can stick out below a shorter right subtree.
+- **Invariant `if (depth == ans.size()) ans.push_back(root->val);`:** Recursing `right` before `left` ensures the first node ever seen at each `depth` is the rightmost node at that depth, while still visiting left subtrees for deeper levels.
+
 
 
 
