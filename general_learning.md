@@ -1824,6 +1824,13 @@ To flatten a binary tree into a right-skewed pre-order linked list in $\mathcal{
 - **Recursive Trap:** Forgetting `return` before `searchBST(root->left, val)` / `searchBST(root->right, val)` discards the result and triggers a non-void return UB/compile error.
 - **Tail-Recursion Elimination:** Because BST search follows only a single child branch (`val > root->val ? root->right : root->left`), an iterative `while (root && root->val != val)` loop cuts space from $\mathcal{O}(H)$ to $\mathcal{O}(1)$ while keeping $\mathcal{O}(H)$ time.
 
+---
+
+## 82. Floor and Ceil in a BST ($\mathcal{O}(H)$ Time, $\mathcal{O}(1)$ Iterative Space)
+
+- **Why overwriting `floorVal = root->data` (when `key > root->data`) needs no `max()`:** Moving into `root->right` only visits values strictly larger than `root->data`, so every subsequent floor candidate is guaranteed to be closer to `key`.
+- Symmetrically, when `key < root->data`, update `ceilVal = root->data` and go `root->left`. On exact match `key == root->data`, set both to `key` and stop.
+
 
 
 

@@ -187,6 +187,7 @@ This repository documents my daily problem-solving journey, covering fundamental
 | Problem / Topic | File | Key Pattern / Concept |
 | :--- | :--- | :--- |
 | **Search in a Binary Search Tree** | [2027-01-02-search-in-a-binary-search-tree.md](file:///mnt/d/sahaj/dsa/2027-01-02-search-in-a-binary-search-tree.md) | Tail-recursive BST search converted to $O(1)$-space `while` loop ($O(H)$ time) |
+| **Floor and Ceil in a BST** | [2027-01-02-floor-and-ceil-in-bst.md](file:///mnt/d/sahaj/dsa/2027-01-02-floor-and-ceil-in-bst.md) | Monotonic candidate updates along single BST path ($O(H)$ time, $O(1)$ iterative space) |
 
 
 ---
